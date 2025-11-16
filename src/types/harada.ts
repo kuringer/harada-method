@@ -1,5 +1,6 @@
 // src/types/harada.ts
-export type TaskPosition = 'top' | 'right' | 'bottom' | 'left';
+// Authentic Harada Method: 9x9 grid (81 boxes)
+export type TaskPosition = 'top' | 'top-right' | 'right' | 'bottom-right' | 'bottom' | 'bottom-left' | 'left' | 'top-left';
 
 export interface Action {
   id: string;
@@ -7,11 +8,12 @@ export interface Action {
   completed?: boolean;
 }
 
+// Each KeyTask has 8 supporting actions (authentic Harada Method)
 export interface KeyTask {
   id: string;
   text: string;
   position: TaskPosition;
-  supportingActions: [Action, Action, Action, Action];
+  supportingActions: [Action, Action, Action, Action, Action, Action, Action, Action];
 }
 
 export interface Goal {
@@ -19,10 +21,11 @@ export interface Goal {
   description?: string;
 }
 
+// Authentic Harada Method: 1 center goal + 8 key tasks + 64 actions = 81 boxes
 export interface HaradaChart {
   id: string;
   createdAt: string;
   updatedAt: string;
   centerGoal: Goal;
-  keyTasks: [KeyTask, KeyTask, KeyTask, KeyTask];
+  keyTasks: [KeyTask, KeyTask, KeyTask, KeyTask, KeyTask, KeyTask, KeyTask, KeyTask];
 }

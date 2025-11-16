@@ -29,7 +29,7 @@ export function useHaradaChart() {
       updatedAt: new Date().toISOString(),
       keyTasks: prev.keyTasks.map((task) =>
         task.position === position ? { ...task, text } : task
-      ) as [typeof prev.keyTasks[0], typeof prev.keyTasks[1], typeof prev.keyTasks[2], typeof prev.keyTasks[3]],
+      ) as [typeof prev.keyTasks[0], typeof prev.keyTasks[1], typeof prev.keyTasks[2], typeof prev.keyTasks[3], typeof prev.keyTasks[4], typeof prev.keyTasks[5], typeof prev.keyTasks[6], typeof prev.keyTasks[7]],
     }));
   }, [setChart]);
 
@@ -44,10 +44,10 @@ export function useHaradaChart() {
                 ...task,
                 supportingActions: task.supportingActions.map((action, idx) =>
                   idx === actionIndex ? { ...action, text } : action
-                ) as [typeof task.supportingActions[0], typeof task.supportingActions[1], typeof task.supportingActions[2], typeof task.supportingActions[3]],
+                ) as [typeof task.supportingActions[0], typeof task.supportingActions[1], typeof task.supportingActions[2], typeof task.supportingActions[3], typeof task.supportingActions[4], typeof task.supportingActions[5], typeof task.supportingActions[6], typeof task.supportingActions[7]],
               }
             : task
-        ) as [typeof prev.keyTasks[0], typeof prev.keyTasks[1], typeof prev.keyTasks[2], typeof prev.keyTasks[3]],
+        ) as [typeof prev.keyTasks[0], typeof prev.keyTasks[1], typeof prev.keyTasks[2], typeof prev.keyTasks[3], typeof prev.keyTasks[4], typeof prev.keyTasks[5], typeof prev.keyTasks[6], typeof prev.keyTasks[7]],
       }));
     },
     [setChart]

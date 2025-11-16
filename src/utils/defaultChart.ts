@@ -1,5 +1,6 @@
 // src/utils/defaultChart.ts
-import { HaradaChart, KeyTask, Action } from '../types/harada';
+// Authentic Harada Method: 9x9 grid (81 boxes)
+import { HaradaChart, KeyTask, Action, TaskPosition } from '../types/harada';
 import { v4 as uuidv4 } from 'uuid';
 
 const createEmptyAction = (): Action => ({
@@ -8,7 +9,8 @@ const createEmptyAction = (): Action => ({
   completed: false,
 });
 
-const createEmptyKeyTask = (position: 'top' | 'right' | 'bottom' | 'left'): KeyTask => ({
+// Create 8 supporting actions for each task (authentic Harada Method)
+const createEmptyKeyTask = (position: TaskPosition): KeyTask => ({
   id: uuidv4(),
   text: '',
   position,
@@ -17,9 +19,14 @@ const createEmptyKeyTask = (position: 'top' | 'right' | 'bottom' | 'left'): KeyT
     createEmptyAction(),
     createEmptyAction(),
     createEmptyAction(),
+    createEmptyAction(),
+    createEmptyAction(),
+    createEmptyAction(),
+    createEmptyAction(),
   ],
 });
 
+// Create authentic 9x9 Harada chart: 1 center + 8 tasks + 64 actions = 81 boxes
 export const createDefaultChart = (): HaradaChart => {
   return {
     id: uuidv4(),
@@ -31,9 +38,13 @@ export const createDefaultChart = (): HaradaChart => {
     },
     keyTasks: [
       createEmptyKeyTask('top'),
+      createEmptyKeyTask('top-right'),
       createEmptyKeyTask('right'),
+      createEmptyKeyTask('bottom-right'),
       createEmptyKeyTask('bottom'),
+      createEmptyKeyTask('bottom-left'),
       createEmptyKeyTask('left'),
+      createEmptyKeyTask('top-left'),
     ],
   };
 };

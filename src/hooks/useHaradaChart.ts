@@ -1,0 +1,74 @@
+// src/hooks/useHaradaChart.ts
+import { useState, useCallback } from 'react';
+import { useLocalStorage } from './useLocalStorage';
+import { HaradaChart, TaskPosition } from '../types/harada';
+import { createDefaultChart } from '../utils/defaultChart';
+
+export function useHaradaChart() {
+  const [chart, setChart] = useLocalStorage<HaradaChart>(
+    'harada-chart',
+    createDefaultChart()
+  );
+
+  const [editingCell, setEditingCell] = useState<string | null>(null);
+
+  const updateCenterGoal = useCallback((text: string, description?: string) => {
+    setChart((prev) => ({
+      ...prev,
+      updatedAt: new Date().toISOString(),
+      centerGoal: {
+        text,
+        description: description ?? prev.centerGoal.description,
+      },
+    }));
+  }, [setChart]);
+
+  const updateKeyTask = useCallback((position: TaskPosition, text: string) => {
+    setChart((prev) => ({
+      ...prev,
+      updatedAt: new Date().toISOString(),
+      keyTasks: prev.keyTasks.map((task) =>
+        task.position === position ? { ...task, text } : task
+      ) as [typeof prev.keyTasks[0], typeof prev.keyTasks[1], typeof prev.keyTasks[2], typeof prev.keyTasks[3]],
+    }));
+  }, [setChart]);
+
+  const updateAction = useCallback(
+    (taskPosition: TaskPosition, actionIndex: number, text: string) => {
+      setChart((prev) => ({
+        ...prev,
+        updatedAt: new Date().toISOString(),
+        keyTasks: prev.keyTasks.map((task) =>
+          task.position === taskPosition
+            ? {
+                ...task,
+                supportingActions: task.supportingActions.map((action, idx) =>
+                  idx === actionIndex ? { ...action, text } : action
+                ) as [typeof task.supportingActions[0], typeof task.supportingActions[1], typeof task.supportingActions[2], typeof task.supportingActions[3]],
+              }
+            : task
+        ) as [typeof prev.keyTasks[0], typeof prev.keyTasks[1], typeof prev.keyTasks[2], typeof prev.keyTasks[3]],
+      }));
+    },
+    [setChart]
+  );
+
+  const resetChart = useCallback(() => {
+    setChart(createDefaultChart());
+  }, [setChart]);
+
+  const loadChart = useCallback((newChart: HaradaChart) => {
+    setChart(newChart);
+  }, [setChart]);
+
+  return {
+    chart,
+    editingCell,
+    setEditingCell,
+    updateCenterGoal,
+    updateKeyTask,
+    updateAction,
+    resetChart,
+    loadChart,
+  };
+}

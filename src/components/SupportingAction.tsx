@@ -64,7 +64,7 @@ export function SupportingAction({
           className="w-full text-center bg-transparent border-none outline-none uppercase px-1"
           style={{
             fontFamily: 'VT323, monospace',
-            fontSize: '12px',
+            fontSize: '16px',
             color: '#000',
           }}
           autoFocus
@@ -74,12 +74,12 @@ export function SupportingAction({
           className="text-center uppercase line-clamp-2 px-1"
           style={{
             fontFamily: 'VT323, monospace',
-            fontSize: '12px',
+            fontSize: '16px',
             color: '#000',
           }}
         >
           {action.text || (
-            <span className="normal-case" style={{ fontSize: '12px', opacity: 0.5 }}>Add</span>
+            <span className="normal-case" style={{ fontSize: '14px', opacity: 0.5 }}>Add</span>
           )}
         </div>
       )}

@@ -87,7 +87,7 @@ export function KeyTask({
                 className="w-full text-center bg-transparent border-none outline-none uppercase"
                 style={{
                   fontFamily: 'VT323, monospace',
-                  fontSize: '14px',
+                  fontSize: '18px',
                   textShadow: '1px 1px 0px rgba(0,0,0,0.2)',
                   color: '#000',
                 }}
@@ -98,13 +98,13 @@ export function KeyTask({
                 className="text-center uppercase line-clamp-2 px-1"
                 style={{
                   fontFamily: 'VT323, monospace',
-                  fontSize: '14px',
+                  fontSize: '18px',
                   textShadow: '1px 1px 0px rgba(0,0,0,0.2)',
                   color: '#000',
                 }}
               >
                 {task.text || (
-                  <span className="normal-case" style={{ fontSize: '12px', opacity: 0.6 }}>Add Task</span>
+                  <span className="normal-case" style={{ fontSize: '14px', opacity: 0.6 }}>Add Task</span>
                 )}
               </div>
             )}
@@ -175,7 +175,7 @@ export function KeyTask({
             className="w-full bg-transparent border-none outline-none uppercase"
             style={{
               fontFamily: 'VT323, monospace',
-              fontSize: '18px',
+              fontSize: '22px',
               color: '#000',
             }}
             autoFocus
@@ -183,7 +183,7 @@ export function KeyTask({
         ) : (
           <div className="uppercase" style={{
             fontFamily: 'VT323, monospace',
-            fontSize: '18px',
+            fontSize: '22px',
             color: '#000',
           }}>
             {task.text || (

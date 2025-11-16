@@ -1,5 +1,5 @@
 // src/hooks/useHaradaChart.ts
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useEffect } from 'react';
 import { useLocalStorage } from './useLocalStorage';
 import { HaradaChart, TaskPosition } from '../types/harada';
 import { createDefaultChart } from '../utils/defaultChart';
@@ -11,6 +11,15 @@ export function useHaradaChart() {
   );
 
   const [editingCell, setEditingCell] = useState<string | null>(null);
+
+  // Validate and migrate old data (4 tasks) to new format (8 tasks)
+  useEffect(() => {
+    if (chart.keyTasks.length !== 8) {
+      console.log('Migrating old chart data to 8-task format...');
+      setChart(createDefaultChart());
+    }
+  }, []);
+
 
   const updateCenterGoal = useCallback((text: string, description?: string) => {
     setChart((prev) => ({

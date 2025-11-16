@@ -1,141 +1,200 @@
-@import url('https://fonts.googleapis.com/css2?family=Lilita+One&family=Poppins:wght@600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  /* Brawl Stars Gaming Colors 🎮 */
-  --bs-primary: #FFD700;
-  --bs-secondary: #FF6B6B;
-  --bs-tertiary: #4ECDC4;
-  --bs-purple: #A78BFA;
-  --bs-blue: #60A5FA;
-  --bs-pink: #F472B6;
-  --bs-orange: #FB923C;
-  --bs-green: #34D399;
-  --bs-dark: #1F2937;
-  --bs-darker: #111827;
-  --bs-light: #F9FAFB;
+  /* Premium Pixel Art / Minecraft Colors 🎮⬛ */
+  --pixel-grass: #7cbd56;
+  --pixel-dirt: #a87a4e;
+  --pixel-stone: #7a7a7a;
+  --pixel-wood: #9c7546;
+  --pixel-gold: #ffd83d;
+  --pixel-diamond: #5dcfea;
+  --pixel-emerald: #17dd62;
+  --pixel-redstone: #ff0000;
+  --pixel-lapis: #2450a4;
+  --pixel-obsidian: #1a1625;
+  --pixel-white: #ffffff;
+  --pixel-black: #000000;
+  --pixel-gray: #4a4a4a;
+  --pixel-light-gray: #9d9d9d;
 
-  /* Gaming gradient backgrounds */
-  --bs-bg-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  --bs-bg-gaming: radial-gradient(circle at top right, #FF6B6B 0%, #4ECDC4 50%, #A78BFA 100%);
+  /* Premium gradient overlays */
+  --pixel-bg: linear-gradient(to bottom, #87ceeb 0%, #b8d4e8 50%, #7cbd56 100%);
 }
 
 * {
   box-sizing: border-box;
+  image-rendering: pixelated;
+  image-rendering: -moz-crisp-edges;
+  image-rendering: crisp-edges;
 }
 
 body {
   margin: 0;
   min-height: 100vh;
-  font-family: 'Poppins', sans-serif;
-  background: var(--bs-bg-gaming);
+  font-family: 'VT323', monospace;
+  background: var(--pixel-bg);
   background-attachment: fixed;
   overflow-x: hidden;
 }
 
-/* Brawl Stars style headings ⭐ */
+/* Premium Pixel Art Typography */
 h1, h2, h3 {
-  font-family: 'Lilita One', cursive;
+  font-family: 'Press Start 2P', cursive;
   text-transform: uppercase;
-  letter-spacing: 2px;
+  letter-spacing: 0.1em;
+  text-shadow: 4px 4px 0px rgba(0,0,0,0.3);
 }
 
-/* Gaming button styles 🎮 */
-.btn-gaming {
-  font-family: 'Lilita One', cursive;
+/* Minecraft-style blocky buttons (Steve Jobs premium quality) */
+.btn-pixel {
+  font-family: 'Press Start 2P', cursive;
   text-transform: uppercase;
-  padding: 14px 28px;
-  border: 4px solid var(--bs-darker);
-  border-radius: 16px;
-  background: linear-gradient(180deg, var(--bs-primary) 0%, #FFA500 100%);
-  color: var(--bs-darker);
-  font-size: 18px;
+  padding: 16px 32px;
+  border: none;
+  background: var(--pixel-stone);
+  color: white;
+  font-size: 12px;
   cursor: pointer;
   position: relative;
-  transition: all 0.2s ease;
+  transition: all 0.1s ease;
   box-shadow:
-    0 6px 0 var(--bs-darker),
-    0 8px 20px rgba(0,0,0,0.3);
+    inset -4px -4px 0 rgba(0,0,0,0.3),
+    inset 4px 4px 0 rgba(255,255,255,0.3),
+    4px 4px 0 rgba(0,0,0,0.5);
+  text-shadow: 2px 2px 0px rgba(0,0,0,0.5);
 }
 
-.btn-gaming:hover {
-  transform: translateY(-2px);
+.btn-pixel:hover {
+  background: var(--pixel-light-gray);
+  transform: translate(1px, 1px);
   box-shadow:
-    0 8px 0 var(--bs-darker),
-    0 12px 25px rgba(0,0,0,0.4);
+    inset -4px -4px 0 rgba(0,0,0,0.3),
+    inset 4px 4px 0 rgba(255,255,255,0.3),
+    3px 3px 0 rgba(0,0,0,0.5);
 }
 
-.btn-gaming:active {
-  transform: translateY(4px);
+.btn-pixel:active {
+  transform: translate(4px, 4px);
   box-shadow:
-    0 2px 0 var(--bs-darker),
-    0 4px 10px rgba(0,0,0,0.2);
+    inset -2px -2px 0 rgba(0,0,0,0.3),
+    inset 2px 2px 0 rgba(255,255,255,0.3);
 }
 
-/* Gaming card/box styles */
-.gaming-box {
+/* Premium Pixel Art Box (clean, minimal, Steve Jobs quality) */
+.pixel-box {
   background: white;
-  border: 5px solid var(--bs-darker);
-  border-radius: 20px;
-  padding: 24px;
-  box-shadow:
-    0 8px 0 var(--bs-darker),
-    0 12px 30px rgba(0,0,0,0.3);
-  position: relative;
-}
-
-.gaming-box::before {
-  content: '';
-  position: absolute;
-  top: -10px;
-  right: -10px;
-  width: 40px;
-  height: 40px;
-  background: var(--bs-primary);
-  border: 4px solid var(--bs-darker);
-  border-radius: 50%;
-  box-shadow: 0 4px 0 var(--bs-darker);
-}
-
-/* Star decorations ⭐ */
-.star-decoration {
-  position: fixed;
-  pointer-events: none;
-  animation: twinkle 2s infinite;
-}
-
-@keyframes twinkle {
-  0%, 100% { opacity: 0.3; transform: scale(1); }
-  50% { opacity: 1; transform: scale(1.2); }
-}
-
-/* Cel-shading effect */
-.cel-shadow {
+  border: 4px solid var(--pixel-black);
+  padding: 0;
   box-shadow:
     inset -4px -4px 0 rgba(0,0,0,0.1),
-    inset 4px 4px 0 rgba(255,255,255,0.3);
+    inset 4px 4px 0 rgba(255,255,255,0.5),
+    8px 8px 0 rgba(0,0,0,0.3);
+  position: relative;
+  transition: all 0.15s ease;
 }
 
-/* Grid animations */
-@keyframes popIn {
-  0% {
-    transform: scale(0.8);
-    opacity: 0;
-  }
-  50% {
-    transform: scale(1.05);
-  }
-  100% {
-    transform: scale(1);
-    opacity: 1;
-  }
+.pixel-box:hover {
+  box-shadow:
+    inset -4px -4px 0 rgba(0,0,0,0.1),
+    inset 4px 4px 0 rgba(255,255,255,0.5),
+    12px 12px 0 rgba(0,0,0,0.3);
+  transform: translate(-2px, -2px);
 }
 
-.pop-in {
-  animation: popIn 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+/* Minecraft block textures (subtle, premium) */
+.pixel-texture-grass {
+  background: var(--pixel-grass);
+  background-image:
+    repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.1) 2px, rgba(0,0,0,0.1) 4px),
+    repeating-linear-gradient(90deg, transparent, transparent 2px, rgba(0,0,0,0.1) 2px, rgba(0,0,0,0.1) 4px);
+}
+
+.pixel-texture-stone {
+  background: var(--pixel-stone);
+  background-image:
+    repeating-linear-gradient(45deg, transparent, transparent 2px, rgba(0,0,0,0.05) 2px, rgba(0,0,0,0.05) 4px),
+    repeating-linear-gradient(-45deg, transparent, transparent 2px, rgba(0,0,0,0.05) 2px, rgba(0,0,0,0.05) 4px);
+}
+
+.pixel-texture-wood {
+  background: var(--pixel-wood);
+  background-image:
+    repeating-linear-gradient(90deg, transparent, transparent 8px, rgba(0,0,0,0.1) 8px, rgba(0,0,0,0.1) 9px);
+}
+
+.pixel-texture-diamond {
+  background: var(--pixel-diamond);
+  background-image:
+    repeating-linear-gradient(45deg, transparent, transparent 4px, rgba(255,255,255,0.2) 4px, rgba(255,255,255,0.2) 8px);
+}
+
+/* Grid cell styling - clean pixel blocks */
+.pixel-cell {
+  border: 3px solid var(--pixel-black);
+  background: white;
+  box-shadow:
+    inset -2px -2px 0 rgba(0,0,0,0.1),
+    inset 2px 2px 0 rgba(255,255,255,0.5);
+  transition: all 0.1s ease;
+}
+
+.pixel-cell:hover {
+  background: #f0f0f0;
+  transform: scale(1.02);
+  box-shadow:
+    inset -2px -2px 0 rgba(0,0,0,0.15),
+    inset 2px 2px 0 rgba(255,255,255,0.6),
+    4px 4px 0 rgba(0,0,0,0.2);
+}
+
+.pixel-cell-editing {
+  background: var(--pixel-gold);
+  box-shadow:
+    inset -3px -3px 0 rgba(0,0,0,0.2),
+    inset 3px 3px 0 rgba(255,255,255,0.6),
+    0 0 0 4px var(--pixel-black);
+  animation: pixelPulse 0.5s ease-in-out;
+}
+
+/* Premium pixel animations */
+@keyframes pixelPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+@keyframes pixelBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+/* Pixel grid pattern overlay (subtle, premium) */
+.pixel-grid-overlay {
+  background-image:
+    repeating-linear-gradient(0deg, transparent, transparent 8px, rgba(0,0,0,0.02) 8px, rgba(0,0,0,0.02) 9px),
+    repeating-linear-gradient(90deg, transparent, transparent 8px, rgba(0,0,0,0.02) 8px, rgba(0,0,0,0.02) 9px);
+}
+
+/* Premium input styling */
+input[type="text"],
+textarea {
+  font-family: 'VT323', monospace;
+  font-size: 20px;
+  border: 3px solid var(--pixel-black);
+  padding: 8px;
+  background: white;
+  box-shadow: inset 2px 2px 0 rgba(0,0,0,0.1);
+}
+
+input[type="text"]:focus,
+textarea:focus {
+  outline: none;
+  box-shadow:
+    inset 2px 2px 0 rgba(0,0,0,0.1),
+    0 0 0 3px var(--pixel-gold);
 }
 
 @media print {

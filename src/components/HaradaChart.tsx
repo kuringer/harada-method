@@ -53,26 +53,26 @@ export function HaradaChart() {
 
   return (
     <div className="min-h-screen py-8 px-4">
-      {/* Gaming Header */}
+      {/* Minecraft-Inspired Header */}
       <div className="mb-8 text-center">
-        <h1 className="text-6xl font-bold text-white mb-3 drop-shadow-[0_6px_0_rgba(0,0,0,0.8)] pop-in" style={{ textShadow: '4px 4px 0px rgba(0,0,0,0.8), -2px -2px 0px rgba(255,255,255,0.3)' }}>
+        <h1 className="text-5xl text-white mb-3" style={{ fontFamily: 'Press Start 2P, cursive', textShadow: '4px 4px 0px rgba(0,0,0,0.5)' }}>
           HARADA METHOD
         </h1>
-        <p className="text-2xl text-white font-bold drop-shadow-lg" style={{ fontFamily: 'Lilita One, cursive' }}>
-          LEVEL UP YOUR GOALS!
+        <p className="text-xl text-white" style={{ fontFamily: 'VT323, monospace', fontSize: '28px', textShadow: '2px 2px 0px rgba(0,0,0,0.5)' }}>
+          BUILD YOUR SUCCESS
         </p>
       </div>
 
-      {/* Gaming Action Buttons */}
+      {/* Pixel Art Action Buttons */}
       <div className="mb-8 flex gap-4 justify-center no-print flex-wrap">
         <button
           onClick={handleExport}
-          className="btn-gaming"
-          style={{ background: 'linear-gradient(180deg, #60A5FA 0%, #3B82F6 100%)' }}
+          className="btn-pixel"
+          style={{ background: '#5dcfea' }}
         >
           EXPORT
         </button>
-        <label className="btn-gaming" style={{ background: 'linear-gradient(180deg, #34D399 0%, #10B981 100%)' }}>
+        <label className="btn-pixel" style={{ background: '#17dd62' }}>
           IMPORT
           <input
             type="file"
@@ -83,8 +83,8 @@ export function HaradaChart() {
         </label>
         <button
           onClick={handleReset}
-          className="btn-gaming"
-          style={{ background: 'linear-gradient(180deg, #F472B6 0%, #EC4899 100%)' }}
+          className="btn-pixel"
+          style={{ background: '#ff0000' }}
         >
           RESET
         </button>
@@ -92,7 +92,7 @@ export function HaradaChart() {
 
       {/* Authentic 9x9 Grid Container */}
       <div className="max-w-[1400px] mx-auto">
-        <div className="gaming-box p-8 bg-gradient-to-br from-purple-50 via-blue-50 to-pink-50">
+        <div className="pixel-box pixel-grid-overlay p-8" style={{ background: 'white' }}>
           {/* 9x9 Grid */}
           <div className="grid grid-cols-9 gap-3 aspect-square max-h-[90vh]">
             {/* Row 1: Top-Left Mini-Grid */}
@@ -205,10 +205,10 @@ export function HaradaChart() {
         </div>
       </div>
 
-      {/* Gaming Footer */}
-      <div className="mt-8 text-center text-white font-bold drop-shadow-lg">
-        <p className="text-lg">LAST SAVED: {new Date(chart.updatedAt).toLocaleString()}</p>
-        <p className="mt-2 text-sm opacity-90">AUTO-SAVES TO YOUR BROWSER</p>
+      {/* Pixel Art Footer */}
+      <div className="mt-8 text-center text-white" style={{ fontFamily: 'VT323, monospace', fontSize: '20px', textShadow: '2px 2px 0px rgba(0,0,0,0.5)' }}>
+        <p>LAST SAVED: {new Date(chart.updatedAt).toLocaleString()}</p>
+        <p className="mt-2 opacity-90">AUTO-SAVES TO YOUR BROWSER</p>
       </div>
     </div>
   );

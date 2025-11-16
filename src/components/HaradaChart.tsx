@@ -54,6 +54,14 @@ export function HaradaChart() {
         <p className="text-lg text-gray-600">Goal Setting & Achievement System</p>
       </div>
 
+      {/* Mobile Instructions */}
+      <div className="mb-4 p-4 bg-blue-50 border border-blue-200 rounded-lg lg:hidden">
+        <p className="text-sm text-blue-800">
+          <strong>Mobile view:</strong> Your chart is displayed vertically.
+          Tap any cell to edit.
+        </p>
+      </div>
+
       {/* Action Buttons */}
       <div className="mb-6 flex gap-3 justify-center">
         <button
@@ -80,7 +88,7 @@ export function HaradaChart() {
       </div>
 
       {/* Chart Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8">
         {/* Left Column: Left Task */}
         <div className="order-2 lg:order-1">
           <KeyTask

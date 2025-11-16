@@ -58,7 +58,7 @@ export function CenterGoal({ goal, isEditing, onEdit, onBlur, onUpdate }: Center
           className="w-full text-center bg-transparent border-none outline-none resize-none uppercase"
           style={{
             fontFamily: 'Press Start 2P, cursive',
-            fontSize: '18px',
+            fontSize: '16px',
             lineHeight: '1.6',
             textShadow: '2px 2px 0px rgba(0,0,0,0.3)',
             color: '#000',
@@ -68,10 +68,10 @@ export function CenterGoal({ goal, isEditing, onEdit, onBlur, onUpdate }: Center
         />
       ) : (
         <div
-          className="text-center uppercase min-h-[3rem] flex items-center justify-center px-2"
+          className="text-center uppercase min-h-[80px] flex items-center justify-center px-2"
           style={{
             fontFamily: 'Press Start 2P, cursive',
-            fontSize: '18px',
+            fontSize: '16px',
             lineHeight: '1.6',
             textShadow: '2px 2px 0px rgba(0,0,0,0.3)',
             color: '#000',

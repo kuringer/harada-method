@@ -55,7 +55,7 @@ export function HaradaChart() {
     <div className="min-h-screen py-8 px-4">
       {/* Minecraft-Inspired Header */}
       <div className="mb-8 text-center">
-        <h1 className="text-5xl text-white mb-3" style={{ fontFamily: 'Press Start 2P, cursive', textShadow: '4px 4px 0px rgba(0,0,0,0.5)' }}>
+        <h1 className="text-4xl text-white mb-3" style={{ fontFamily: 'Press Start 2P, cursive', textShadow: '4px 4px 0px rgba(0,0,0,0.5)' }}>
           HARADA METHOD
         </h1>
         <p className="text-xl text-white" style={{ fontFamily: 'VT323, monospace', fontSize: '28px', textShadow: '2px 2px 0px rgba(0,0,0,0.5)' }}>
@@ -91,12 +91,12 @@ export function HaradaChart() {
       </div>
 
       {/* Authentic 9x9 Grid Container */}
-      <div className="max-w-[1400px] mx-auto">
-        <div className="pixel-box pixel-grid-overlay p-8" style={{ background: 'white' }}>
+      <div className="max-w-[1200px] mx-auto">
+        <div className="pixel-box pixel-grid-overlay p-4" style={{ background: 'white' }}>
           {/* 9x9 Grid */}
-          <div className="grid grid-cols-9 gap-3 aspect-square max-h-[90vh]">
+          <div className="grid grid-cols-9 gap-2 aspect-square">
             {/* Row 1: Top-Left Mini-Grid */}
-            <div className="col-span-3 row-span-3 grid grid-cols-3 gap-2">
+            <div className="col-span-3 row-span-3 grid grid-cols-3 gap-1">
               <KeyTask
                 task={topLeftTask}
                 editingCell={editingCell}
@@ -108,7 +108,7 @@ export function HaradaChart() {
             </div>
 
             {/* Row 1: Top Mini-Grid */}
-            <div className="col-span-3 row-span-3 grid grid-cols-3 gap-2">
+            <div className="col-span-3 row-span-3 grid grid-cols-3 gap-1">
               <KeyTask
                 task={topTask}
                 editingCell={editingCell}
@@ -120,7 +120,7 @@ export function HaradaChart() {
             </div>
 
             {/* Row 1: Top-Right Mini-Grid */}
-            <div className="col-span-3 row-span-3 grid grid-cols-3 gap-2">
+            <div className="col-span-3 row-span-3 grid grid-cols-3 gap-1">
               <KeyTask
                 task={topRightTask}
                 editingCell={editingCell}
@@ -132,7 +132,7 @@ export function HaradaChart() {
             </div>
 
             {/* Row 2: Left Mini-Grid */}
-            <div className="col-span-3 row-span-3 grid grid-cols-3 gap-2">
+            <div className="col-span-3 row-span-3 grid grid-cols-3 gap-1">
               <KeyTask
                 task={leftTask}
                 editingCell={editingCell}
@@ -155,7 +155,7 @@ export function HaradaChart() {
             </div>
 
             {/* Row 2: Right Mini-Grid */}
-            <div className="col-span-3 row-span-3 grid grid-cols-3 gap-2">
+            <div className="col-span-3 row-span-3 grid grid-cols-3 gap-1">
               <KeyTask
                 task={rightTask}
                 editingCell={editingCell}
@@ -167,7 +167,7 @@ export function HaradaChart() {
             </div>
 
             {/* Row 3: Bottom-Left Mini-Grid */}
-            <div className="col-span-3 row-span-3 grid grid-cols-3 gap-2">
+            <div className="col-span-3 row-span-3 grid grid-cols-3 gap-1">
               <KeyTask
                 task={bottomLeftTask}
                 editingCell={editingCell}
@@ -179,7 +179,7 @@ export function HaradaChart() {
             </div>
 
             {/* Row 3: Bottom Mini-Grid */}
-            <div className="col-span-3 row-span-3 grid grid-cols-3 gap-2">
+            <div className="col-span-3 row-span-3 grid grid-cols-3 gap-1">
               <KeyTask
                 task={bottomTask}
                 editingCell={editingCell}
@@ -191,7 +191,7 @@ export function HaradaChart() {
             </div>
 
             {/* Row 3: Bottom-Right Mini-Grid */}
-            <div className="col-span-3 row-span-3 grid grid-cols-3 gap-2">
+            <div className="col-span-3 row-span-3 grid grid-cols-3 gap-1">
               <KeyTask
                 task={bottomRightTask}
                 editingCell={editingCell}

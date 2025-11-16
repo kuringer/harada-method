@@ -64,7 +64,7 @@ export function SupportingAction({
           className="w-full text-center bg-transparent border-none outline-none uppercase px-1"
           style={{
             fontFamily: 'VT323, monospace',
-            fontSize: '14px',
+            fontSize: '12px',
             color: '#000',
           }}
           autoFocus
@@ -74,7 +74,7 @@ export function SupportingAction({
           className="text-center uppercase line-clamp-2 px-1"
           style={{
             fontFamily: 'VT323, monospace',
-            fontSize: '14px',
+            fontSize: '12px',
             color: '#000',
           }}
         >

@@ -62,7 +62,7 @@ export function KeyTask({
         <div className="col-start-2 row-start-2 flex items-center justify-center">
           <div
             className={`
-              w-full h-full flex items-center justify-center p-2
+              w-full h-full flex items-center justify-center p-1.5
               transition-all cursor-pointer
               ${texture.texture}
               ${isEditingTask ? 'pixel-cell-editing' : 'pixel-cell'}
@@ -87,7 +87,7 @@ export function KeyTask({
                 className="w-full text-center bg-transparent border-none outline-none uppercase"
                 style={{
                   fontFamily: 'VT323, monospace',
-                  fontSize: '16px',
+                  fontSize: '14px',
                   textShadow: '1px 1px 0px rgba(0,0,0,0.2)',
                   color: '#000',
                 }}
@@ -98,7 +98,7 @@ export function KeyTask({
                 className="text-center uppercase line-clamp-2 px-1"
                 style={{
                   fontFamily: 'VT323, monospace',
-                  fontSize: '16px',
+                  fontSize: '14px',
                   textShadow: '1px 1px 0px rgba(0,0,0,0.2)',
                   color: '#000',
                 }}
@@ -175,7 +175,7 @@ export function KeyTask({
             className="w-full bg-transparent border-none outline-none uppercase"
             style={{
               fontFamily: 'VT323, monospace',
-              fontSize: '20px',
+              fontSize: '18px',
               color: '#000',
             }}
             autoFocus
@@ -183,7 +183,7 @@ export function KeyTask({
         ) : (
           <div className="uppercase" style={{
             fontFamily: 'VT323, monospace',
-            fontSize: '20px',
+            fontSize: '18px',
             color: '#000',
           }}>
             {task.text || (

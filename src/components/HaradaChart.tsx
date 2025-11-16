@@ -63,7 +63,7 @@ export function HaradaChart() {
       </div>
 
       {/* Action Buttons */}
-      <div className="mb-6 flex gap-3 justify-center">
+      <div className="mb-6 flex gap-3 justify-center no-print">
         <button
           onClick={handleExport}
           className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition"
